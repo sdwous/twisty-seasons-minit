@@ -10,7 +10,7 @@ import {
     spawnRewards, shouldShowTutorial, createTutorialOverlay,
 } from '@minit-games/sdk/ui';
 import {
-    Application, Entity, Color, StandardMaterial,
+    AppBase, AppOptions, createGraphicsDevice, Entity, Color, StandardMaterial, RenderComponentSystem, CameraComponentSystem, LightComponentSystem,
     FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, FOG_LINEAR, BLEND_NORMAL,
 } from 'playcanvas';
 
@@ -87,7 +87,7 @@ const style = document.createElement('style');
 style.textContent = `
   #tw-hud{position:fixed;inset:0;pointer-events:none;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;z-index:5;overflow:hidden}
   #tw-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 58%,rgba(30,20,80,.20) 100%)}
-  #tw-progress{position:absolute;top:64px;left:6%;right:6%;height:10px;border-radius:99px;background:rgba(255,255,255,.45);box-shadow:inset 0 1px 3px rgba(0,0,0,.25)}
+  #tw-progress{position:absolute;top:96px;left:6%;right:6%;height:10px;border-radius:99px;background:rgba(255,255,255,.45);box-shadow:inset 0 1px 3px rgba(0,0,0,.25)}
   #tw-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#ff8fb8,#ffd23f,#f4842c,#7fd4ff);transition:width .2s linear}
   .tw-mark{position:absolute;top:-13px;transform:translateX(-50%);font-size:17px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
   #tw-title{position:absolute;top:11%;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:min(11vw,54px);letter-spacing:.5px;text-shadow:0 3px 0 rgba(120,60,160,.55),0 8px 26px rgba(0,0,0,.35);animation:tw-title 3.2s ease forwards}
@@ -126,7 +126,7 @@ const promptEl = el('tw-prompt'), toastEl = el('tw-toast'), fillEl = el('tw-fill
 let toastTimer = 0;
 function toast(text, secs = 1.4) { toastEl.textContent = text; toastEl.classList.add('show'); toastTimer = secs; }
 
-const header = createHeaderBar({
+const header = createHeaderBar({ y: 20, padding: 18 }); const heartsPanel = header.addPanel({ label: 'Hearts', value: '♥♥♥', align: 'left' }); const seasonPanel = header.addPanel({ label: 'Season', value: '🌸 Spring', align: 'center' }); const scorePanel = header.addPanel({ label: 'Score', value: 0, align: 'right' }); if (false) createHeaderBar({
     container: document.body,
     panels: [
         { label: 'Hearts', value: '♥♥♥' },
@@ -134,12 +134,12 @@ const header = createHeaderBar({
         { label: 'Season', value: '🌸 Spring' },
     ],
 });
-const heartsPanel = header.panels[0], scorePanel = header.panels[1], seasonPanel = header.panels[2];
+
 
 /* ---------------- PlayCanvas app ---------------- */
 const canvas = document.getElementById('application-canvas');
 canvas.style.touchAction = 'none';
-const app = new Application(canvas, {});
+const device = await createGraphicsDevice(canvas, { deviceTypes: ['webgl2'] }); const app = new AppBase(canvas); const appOptions = new AppOptions(); appOptions.graphicsDevice = device; appOptions.componentSystems = [RenderComponentSystem, CameraComponentSystem, LightComponentSystem]; app.init(appOptions);
 app.setCanvasFillMode(FILLMODE_FILL_WINDOW);
 app.setCanvasResolution(RESOLUTION_AUTO);
 app.graphicsDevice.maxPixelRatio = Math.min(window.devicePixelRatio || 1, 2);
@@ -511,7 +511,7 @@ function endGame(won) {
         wings.enabled = true;
         forms.forEach((f) => { f.enabled = false; });
         burst(S.playerX, 2.6, 0, 90, 1.5);
-        spawnRewards({ count: 42, colors: ['#ff6fa5', '#ffd23f', '#3ecf8e', '#4cc9f0', '#9d4edd'], origin: { x: innerWidth / 2, y: innerHeight * 0.34 }, spread: 190, size: 30, shape: 'star' });
+        spawnRewards(100, { start: { x: innerWidth / 2, y: innerHeight * 0.34 }, target: scorePanel.getPosition() });
         AudioBox.fanfare();
         showPositiveFeedback('You bloomed! 🦋');
     } else {
@@ -629,7 +629,7 @@ app.on('update', (rawDt) => {
                     addScore(80);
                     AudioBox.gate();
                     showPositiveFeedback(i === 3 ? 'Bloom twist! 🦋' : 'Perfect twist! +80 🌀');
-                    spawnRewards({ count: 24, colors: ['#ff6fa5', '#ffd23f', '#4cc9f0'], origin: { x: innerWidth / 2, y: innerHeight * 0.4 }, spread: 150, size: 26, shape: 'star' });
+                    spawnRewards(80, { start: { x: innerWidth / 2, y: innerHeight * 0.4 }, target: scorePanel.getPosition() });
                 } else {
                     S.slowTimer = 1.15;
                     S.dizzy = Math.max(S.dizzy, 0.8);
