@@ -139,7 +139,7 @@ const header = createHeaderBar({ y: 20, padding: 18 }); const heartsPanel = head
 /* ---------------- PlayCanvas app ---------------- */
 const canvas = document.getElementById('application-canvas');
 canvas.style.touchAction = 'none';
-const device = await createGraphicsDevice(canvas, { deviceTypes: ['webgl2'] }); const app = new AppBase(canvas); const appOptions = new AppOptions(); appOptions.graphicsDevice = device; appOptions.componentSystems = [RenderComponentSystem, CameraComponentSystem, LightComponentSystem]; app.init(appOptions);
+async function boot() { const device = await createGraphicsDevice(canvas, { deviceTypes: ['webgl2'] }); const app = new AppBase(canvas); const appOptions = new AppOptions(); appOptions.graphicsDevice = device; appOptions.componentSystems = [RenderComponentSystem, CameraComponentSystem, LightComponentSystem]; app.init(appOptions);
 app.setCanvasFillMode(FILLMODE_FILL_WINDOW);
 app.setCanvasResolution(RESOLUTION_AUTO);
 app.graphicsDevice.maxPixelRatio = Math.min(window.devicePixelRatio || 1, 2);
@@ -757,4 +757,4 @@ app.on('update', (rawDt) => {
 
 setHearts();
 scorePanel.setValue(0);
-app.start();
+app.start(); } boot();
