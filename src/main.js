@@ -93,7 +93,7 @@ style.textContent = `
   #tw-title{position:absolute;top:11%;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:min(11vw,54px);letter-spacing:.5px;text-shadow:0 3px 0 rgba(120,60,160,.55),0 8px 26px rgba(0,0,0,.35);animation:tw-title 3.2s ease forwards}
   #tw-title small{display:block;font-size:min(4.6vw,21px);font-weight:800;margin-top:4px;text-shadow:0 2px 10px rgba(0,0,0,.45)}
   @keyframes tw-title{0%{opacity:0;transform:translateY(16px) scale(.92)}14%{opacity:1;transform:none}78%{opacity:1}100%{opacity:0;transform:translateY(-12px)}}
-  #tw-title.cover{animation:none;opacity:1;top:7%}
+  #tw-title.cover{animation:none;opacity:1;top:15%}
   #tw-prompt{position:absolute;top:24%;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:min(9vw,42px);text-shadow:0 3px 0 rgba(120,60,160,.6),0 8px 24px rgba(0,0,0,.4);opacity:0;transform:scale(.8);transition:opacity .15s,transform .15s}
   #tw-prompt.show{opacity:1;transform:scale(1);animation:tw-pulse .45s ease-in-out infinite alternate}
   @keyframes tw-pulse{from{transform:scale(1)}to{transform:scale(1.09) rotate(-1.2deg)}}
@@ -477,7 +477,7 @@ applyPalette(1);
 /* ---------------- game state ---------------- */
 const S = {
     mode: COVER ? 'cover' : 'playing',
-    distance: COVER ? 196 : 0, playerX: 0, targetX: 0, playerY: 0, vy: 0,
+    distance: COVER ? 238 : 0, playerX: 0, targetX: 0, playerY: 0, vy: 0,
     spin: 0, spinBoost: 0, season: 0, form: 0, score: 0, hearts: 3,
     stars: 0, combo: 0, comboTimer: 0, gatesHit: 0, gateQueued: false,
     slowTimer: 0, invuln: 0, dizzy: 0, time: 0, reported: false, interacted: false,
@@ -487,7 +487,7 @@ if (COVER) {
     S.season = 1; S.form = 1;
     forms.forEach((f, i) => { f.enabled = i === 1; });
     setPalette(1, true);
-    el('tw-title').classList.add('cover');
+    el('tw-title').classList.add('cover'); el('tw-progress').style.display = 'none';
     tutorialEl.textContent = 'Drag • Tap • TWIST through the year! 🌀';
     seasonPanel.setValue('☀️ Summer');
 }
