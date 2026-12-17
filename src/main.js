@@ -14,7 +14,7 @@ import {
     FILLMODE_FILL_WINDOW, RESOLUTION_AUTO, FOG_LINEAR, BLEND_NORMAL,
 } from 'playcanvas';
 
-initializeSDK();
+window.addEventListener('error', (e) => { const t = document.getElementById('tw-tutorial'); if (t) { t.textContent = 'ERR ' + (e.message || e.error); t.style.opacity = '1'; } }); window.addEventListener('unhandledrejection', (e) => { const t = document.getElementById('tw-tutorial'); if (t) { t.textContent = 'ERR ' + ((e.reason && e.reason.message) || e.reason); t.style.opacity = '1'; } }); initializeSDK();
 preloadFeedbackFont();
 
 const SOUND_ON = getConfigValue('sound', 'true') === 'true';
@@ -139,7 +139,7 @@ const header = createHeaderBar({ y: 20, padding: 18 }); const heartsPanel = head
 /* ---------------- PlayCanvas app ---------------- */
 const canvas = document.getElementById('application-canvas');
 canvas.style.touchAction = 'none';
-async function boot() { const device = await createGraphicsDevice(canvas, { deviceTypes: ['webgl2'] }); const app = new AppBase(canvas); const appOptions = new AppOptions(); appOptions.graphicsDevice = device; appOptions.componentSystems = [RenderComponentSystem, CameraComponentSystem, LightComponentSystem]; app.init(appOptions);
+async function boot() { const device = await createGraphicsDevice(canvas, { deviceTypes: ['webgl2'] }); const app = new AppBase(canvas); const appOptions = new AppOptions(); appOptions.graphicsDevice = device; appOptions.componentSystems = [RenderComponentSystem, CameraComponentSystem, LightComponentSystem]; appOptions.resourceHandlers = []; app.init(appOptions);
 app.setCanvasFillMode(FILLMODE_FILL_WINDOW);
 app.setCanvasResolution(RESOLUTION_AUTO);
 app.graphicsDevice.maxPixelRatio = Math.min(window.devicePixelRatio || 1, 2);
@@ -149,7 +149,7 @@ app.scene.fogStart = 38;
 app.scene.fogEnd = 105;
 
 const camera = new Entity('camera');
-camera.addComponent('camera', { fov: 64, nearClip: 0.1, farClip: 220 });
+camera.addComponent('camera', { clearColor: new Color(0.56, 0.85, 1), fov: 64, nearClip: 0.1, farClip: 220 });
 camera.setPosition(0, 6.4, 10.2);
 app.root.addChild(camera);
 function fitCamera() {
@@ -164,7 +164,7 @@ sunLight.addComponent('light', {
     type: 'directional', color: new Color(1, 0.96, 0.88), intensity: 1.25,
     castShadows: true, shadowDistance: 60, shadowResolution: 1024,
 });
-sunLight.setEulerAngles(-52, -32, 0);
+sunLight.setEulerAngles(52, 28, 0);
 app.root.addChild(sunLight);
 const fill = new Entity('fill');
 fill.addComponent('light', { type: 'directional', color: new Color(0.75, 0.85, 1), intensity: 0.35 });
