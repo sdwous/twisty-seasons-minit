@@ -3,7 +3,7 @@
   "schemaVersion": 1,
   "title": "Twisty Seasons 🌀🌸",
   "controls": "- **Drag** to steer Twisty left and right\n- **Tap** to TWIST-hop over obstacles\n- **Tap at each season gate** to transform!",
-  "logic": "- Stars are worth 15 points\n- A perfect gate twist is worth 80 points\n- Each heart left at the finish is worth 50 points\n- Finish all four seasons for a 100 point bloom bonus",
+  "logic": "- Stars are worth 5 points\n- A perfect gate twist is worth 80 points\n- Each heart left at the finish is worth 50 points\n- Finish all four seasons for a 100 point bloom bonus",
   "description": "## Twist and Change 🌀\n\nTwisty is a tiny spinning top with a big dream: to see the whole year in one minute! Steer through spring blossoms, summer sunflowers, autumn leaves and winter snow. Tap at every season gate to **twist and transform** — sprout, sun, leaf, snowflake — then bloom into a butterfly at the rainbow arch.\n\n## How to play\n\n- **Drag** to steer and collect stars ⭐\n- **Tap** to twist-hop over rocks and puddles\n- When the gate calls **TAP TO TWIST!**, tap to change with the season\n- Keep your 3 hearts safe and reach the finish!\n\nA wholesome one-thumb race through the changing year, built with PlayCanvas for the Twist and Change jam.",
   "resultSorting": "highestScore",
   "license": "proprietary",
