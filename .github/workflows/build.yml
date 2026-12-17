@@ -1,0 +1,30 @@
+name: Build Minit ZIP
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Cover screenshot
+        run: |
+          cd dist && python3 -m http.server 4173 >/tmp/server.log 2>&1 &
+          sleep 2
+          CHROME=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium-browser || command -v chromium)
+          echo "chrome: $CHROME"
+          "$CHROME" --headless=new --no-sandbox --hide-scrollbars --use-angle=swiftshader --enable-unsafe-swiftshader --window-size=540,960 --force-device-scale-factor=2 --virtual-time-budget=8000 --screenshot=dist/cover.png "http://127.0.0.1:4173/?cover=1" || true
+          ls -la dist
+          du -sh dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: twisty-seasons
+          path: dist/**
+          if-no-files-found: error
