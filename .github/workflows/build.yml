@@ -3,9 +3,19 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -14,6 +24,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - name: Title
+        run: sed -i 's|<title>.*</title>|<title>Twisty Seasons</title>|' dist/index.html
       - name: Cover screenshot
         run: |
           cd dist && python3 -m http.server 4173 >/tmp/server.log 2>&1 &
@@ -23,8 +35,27 @@ jobs:
           "$CHROME" --headless=new --no-sandbox --hide-scrollbars --use-angle=swiftshader --enable-unsafe-swiftshader --window-size=540,960 --force-device-scale-factor=2 --virtual-time-budget=8000 --screenshot=dist/cover.png "http://127.0.0.1:4173/?cover=1" || true
           ls -la dist
           du -sh dist
+      - name: Package ZIP
+        run: |
+          cd dist && zip -r ../twisty-seasons.zip . && cd ..
+          ls -lh twisty-seasons.zip
+          unzip -l twisty-seasons.zip
       - uses: actions/upload-artifact@v4
         with:
           name: twisty-seasons
           path: dist/**
           if-no-files-found: error
+      - name: Publish release ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest twisty-seasons.zip --title "Twisty Seasons build" --notes "Minit-ready ZIP: index.html at root."
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deployment
+        uses: actions/deploy-pages@v4
