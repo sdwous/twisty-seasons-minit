@@ -7,9 +7,9 @@ permissions:
   contents: write
   pages: write
   id-token: write
-concurrency:
-  group: pages
-  cancel-in-progress: false
+# concurrency disabled
+  # group disabled
+  # cancel disabled
 jobs:
   build:
     runs-on: ubuntu-latest
