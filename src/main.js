@@ -15,7 +15,7 @@ import {
 } from 'playcanvas';
 
 window.addEventListener('error', (e) => { const t = document.getElementById('tw-tutorial'); if (t) { t.textContent = 'ERR ' + (e.message || e.error); t.style.opacity = '1'; } }); window.addEventListener('unhandledrejection', (e) => { const t = document.getElementById('tw-tutorial'); if (t) { t.textContent = 'ERR ' + ((e.reason && e.reason.message) || e.reason); t.style.opacity = '1'; } }); initializeSDK();
-preloadFeedbackFont();
+initializeSDK(); preloadFeedbackFont();
 
 const SOUND_ON = getConfigValue('sound', 'true') === 'true';
 const MUSIC_ON = getConfigValue('music', 'true') === 'true';
@@ -87,7 +87,7 @@ const style = document.createElement('style');
 style.textContent = `
   #tw-hud{position:fixed;inset:0;pointer-events:none;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;z-index:5;overflow:hidden}
   #tw-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 58%,rgba(30,20,80,.20) 100%)}
-  #tw-progress{position:absolute;top:96px;left:6%;right:6%;height:10px;border-radius:99px;background:rgba(255,255,255,.45);box-shadow:inset 0 1px 3px rgba(0,0,0,.25)}
+  #tw-progress{position:absolute;top:122px;left:6%;right:6%;height:10px;border-radius:99px;background:rgba(255,255,255,.45);box-shadow:inset 0 1px 3px rgba(0,0,0,.25)}
   #tw-fill{height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#ff8fb8,#ffd23f,#f4842c,#7fd4ff);transition:width .2s linear}
   .tw-mark{position:absolute;top:-13px;transform:translateX(-50%);font-size:17px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
   #tw-title{position:absolute;top:11%;left:0;right:0;text-align:center;color:#fff;font-weight:900;font-size:min(11vw,54px);letter-spacing:.5px;text-shadow:0 3px 0 rgba(120,60,160,.55),0 8px 26px rgba(0,0,0,.35);animation:tw-title 3.2s ease forwards}
@@ -144,9 +144,9 @@ app.setCanvasFillMode(FILLMODE_FILL_WINDOW);
 app.setCanvasResolution(RESOLUTION_AUTO);
 app.graphicsDevice.maxPixelRatio = Math.min(window.devicePixelRatio || 1, 2);
 app.scene.ambientLight = new Color(0.62, 0.64, 0.72);
-app.scene.fog = FOG_LINEAR;
-app.scene.fogStart = 38;
-app.scene.fogEnd = 105;
+app.scene.fog.type = FOG_LINEAR;
+app.scene.fog.start = 38;
+app.scene.fog.end = 105;
 
 const camera = new Entity('camera');
 camera.addComponent('camera', { clearColor: new Color(0.56, 0.85, 1), fov: 64, nearClip: 0.1, farClip: 220 });
@@ -464,7 +464,7 @@ function applyPalette(t) {
         currentPalette[k] = c;
         if (k === 'sky') {
             camera.camera.clearColor = new Color(c[0], c[1], c[2]);
-            app.scene.fogColor = new Color(c[0], c[1], c[2]);
+            app.scene.fog.color = new Color(c[0], c[1], c[2]);
         } else if (PAL_MATS[k]) {
             PAL_MATS[k].diffuse = new Color(c[0], c[1], c[2]);
             if (k === 'accent' || k === 'particle' || k === 'sun') PAL_MATS[k].emissive = new Color(c[0], c[1], c[2]);
